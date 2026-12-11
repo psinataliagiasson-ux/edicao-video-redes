@@ -1,4 +1,4 @@
-# Marca e tom — Psicóloga Natália Giasson (@psinataliagiasson)
+# Marca e tom — Psicóloga Natália Giasson (@psinataliagiasson_)
 
 Fonte: manual de marca em PDF (logo NG + tulipa, paleta, tipografia). Vale para todo vídeo dela, no lugar da
 estética padrão (#f5f5f7 / Geist / #0071e3).
@@ -11,13 +11,13 @@ estética padrão (#f5f5f7 / Geist / #0071e3).
 | Verde | `#516B5E` | texto de apoio, ícones, botão/braço "terapia" |
 | Rosé claro | `#E3BBAE` | formas de fundo suaves, bochechas, estrelinha de apoio |
 
-> O manual escreve o verde como `#51C65E`, mas a amostra impressa é um verde-acinzentado escuro (≈ `#516B5E`).
-> Usamos o da amostra — confirmar com a Natália.
+> O manual escreve o verde como `#51C65E`, mas a amostra impressa é um verde-acinzentado escuro. Confirmado com a
+> Natália: usar o da amostra, `#516B5E`.
 
 ## Tipografia
 - **Alice** (fonte principal da marca): linha pequena da legenda, nome no encerramento.
 - **Instrument Serif itálica**: palavra de ênfase e títulos — puxa o lado "literário / geração Z" que ela pediu.
-- **Outfit** 300/500: substitui a Codec Pro Light (paga, não temos o arquivo) em números, @ e textos de apoio.
+- **Outfit** 300/500: substitui a Codec Pro Light (paga, não temos o arquivo) em números, @ e textos de apoio (aprovado).
 - Arquivos em `biblioteca/fontes/` (`alice-latin-400`, `instrument-serif-latin-400(-italic)`, `outfit-latin-var`).
 
 ## Tom e gosto (pedido da dona)
@@ -25,8 +25,8 @@ estética padrão (#f5f5f7 / Geist / #0071e3).
 - Legenda na área segura do Instagram (y ≈ 1300–1520), foco nas palavras de atenção: linha pequena em pílula bege +
   palavra de ênfase grande em itálico rosé.
 - Texto em minúsculas, delicado.
-- **Memes: mínimo 1, máximo 2 por vídeo**, só quando o contexto pedir. Desenhados por nós nas cores da marca
-  (sem imagem de terceiros, sem rosto de pessoa real).
+- **Memes: mínimo 1, máximo 2 por vídeo**, só quando o contexto pedir. Ela autorizou memes conhecidos (imagem
+  original do meme); sem o arquivo do meme, desenhamos uma versão nas cores da marca.
 - **Elementos fofos**: estrelinhas de 4 pontas (rosé/bege/verde) nos ganchos e nas palavras fortes.
-- Encerramento: frase-tese + pílula com o @ + "Psicóloga Natália Giasson · CRP 12/25484".
+- Encerramento: frase-tese + pílula com o @ (**@psinataliagiasson_**, com sublinhado no fim) + "Psicóloga Natália Giasson · CRP 12/25484".
 - Ela é psicóloga: nada de prometer resultado, diagnosticar ou inventar dado clínico no texto exibido.
