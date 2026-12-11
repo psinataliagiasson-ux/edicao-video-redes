@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<!--
+  post01 — "avaliação neuropsicológica × terapia" — Psicóloga Natália Giasson
+  Identidade: rosé #C27B6D · bege #FDF3E5 · verde #516B5E · Alice (marca) + Instrument Serif itálica (ênfase) + Outfit (apoio)
+  Todos os tempos são do vídeo cortado (tight.mp4). Legendas e zooms podem vir do painel (painel_dados.js).
+-->
+<style>
+@font-face { font-family: "Alice"; src: url("fonts/alice-latin-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: block; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-latin-400.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: block; }
+@font-face { font-family: "Outfit"; src: url("fonts/outfit-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+
+:root { --rose: #C27B6D; --rose2: #E3BBAE; --bege: #FDF3E5; --verde: #516B5E; --pele: #EFC2A8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bege); font-family: "Alice", serif; color: var(--verde); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bege); }
+.layer { position: absolute; inset: 0; }
+.ser { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; }
+
+/* fundo das telas divididas: bege com tulipas-sombra bem suaves */
+#bgdeco { position: absolute; inset: 0; }
+#bgdeco .blob { position: absolute; border-radius: 50%; background: var(--rose2); opacity: .35; }
+
+.cam { position: absolute; inset: 0; transform-origin: 540px 960px; clip-path: inset(0px round 0px); }
+.zoom { position: absolute; inset: 0; transform-origin: 560px 1000px; }
+.zoom video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+#camShadow { position: absolute; left: 270px; top: 900px; width: 540px; height: 960px; border-radius: 36px;
+  box-shadow: 0 40px 90px rgba(81,107,94,.28), 0 8px 24px rgba(81,107,94,.14); opacity: 0; }
+#camFrame { position: absolute; left: 262px; top: 892px; width: 556px; height: 976px; border-radius: 42px; border: 4px solid var(--rose); opacity: 0; }
+
+.scene { position: absolute; inset: 0; opacity: 0; }
+.plate { position: absolute; inset: 0; background: var(--bege); }
+.pill { display: inline-block; background: var(--bege); border-radius: 22px; padding: 6px 26px 10px; box-shadow: 0 10px 30px rgba(81,107,94,.18); }
+
+/* estrelinhas */
+.star { position: absolute; width: 80px; height: 80px; margin: -40px 0 0 -40px; opacity: 0; }
+.star svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* ---- acima da cabeça ---- */
+#hook { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+#hook .pill { font-size: 92px; line-height: 1.05; color: var(--verde); padding: 4px 40px 14px; }
+#hook .x { color: var(--rose); font-family: "Outfit"; font-weight: 300; font-size: 70px; margin: 0 10px; position: relative; top: -8px; }
+.ico { position: absolute; left: 440px; top: 300px; width: 200px; height: 200px; border-radius: 50%; background: var(--bege);
+  display: grid; place-items: center; box-shadow: 0 14px 40px rgba(81,107,94,.22); opacity: 0; }
+.ico svg { width: 116px; height: 116px; color: var(--verde); stroke-width: 1.6; }
+#tline { position: absolute; left: 150px; top: 330px; width: 780px; height: 200px; opacity: 0; }
+#tline .bar { position: absolute; left: 40px; right: 40px; top: 120px; height: 8px; border-radius: 4px; background: var(--bege); transform-origin: 0 50%;
+  box-shadow: 0 6px 20px rgba(81,107,94,.2); }
+#tline .dot { position: absolute; top: 102px; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: var(--rose); border: 7px solid var(--bege); opacity: 0; }
+#tline .lab { position: absolute; top: 0; width: 300px; margin-left: -150px; text-align: center; font-size: 76px; color: var(--verde); opacity: 0; }
+#tline .lab span { background: var(--bege); border-radius: 18px; padding: 0 22px 6px; box-shadow: 0 8px 24px rgba(81,107,94,.18); }
+#inf { position: absolute; left: 290px; top: 300px; width: 500px; height: 240px; opacity: 0; }
+#inf svg { width: 100%; height: 100%; overflow: visible; }
+
+/* ---- meme 1: dois botões ---- */
+#m1 .hd { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-size: 84px; }
+#m1 .tagx { position: absolute; top: 236px; font-family: "Outfit"; font-weight: 500; font-size: 26px; letter-spacing: .2em; text-transform: uppercase; color: var(--rose); left: 0; right: 0; text-align: center; }
+.btn { position: absolute; top: 270px; width: 460px; text-align: center; opacity: 0; }
+.btn .lb { font-size: 92px; line-height: 1.0; height: 170px; display: flex; align-items: flex-end; justify-content: center; }
+.btn .lb small { display: block; font-size: 62px; }
+.btn .base { margin: 14px auto 0; width: 330px; height: 180px; position: relative; }
+.btn .base i { position: absolute; left: 0; right: 0; bottom: 0; height: 86px; border-radius: 50%; background: #d9c9b6; }
+.btn .base b { position: absolute; left: 24px; right: 24px; bottom: 36px; height: 136px; border-radius: 50%; }
+.btn .base b::after { content: ""; position: absolute; left: 30px; right: 30px; top: 14px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.35); }
+#b1 { left: 40px; } #b1 .base b { background: var(--rose); }
+#b2 { left: 580px; } #b2 .base b { background: var(--verde); }
+#face { position: absolute; left: 455px; top: 650px; width: 170px; height: 170px; opacity: 0; }
+#q { position: absolute; left: 0; right: 0; top: 830px; text-align: center; font-family: "Outfit"; font-weight: 400; font-size: 40px; letter-spacing: .03em; color: var(--verde); opacity: 0; }
+
+/* ---- cena de texto: atenção / memória / organização ---- */
+#tx .blk { position: absolute; left: 0; right: 0; top: 560px; text-align: center; transform-origin: 540px 400px; }
+#tx .row { margin: 0 0 30px; opacity: 0; }
+#tx .row .n { display: block; font-family: "Outfit"; font-weight: 300; font-size: 40px; letter-spacing: .25em; color: var(--rose); }
+#tx .row .w { font-size: 190px; line-height: 1; }
+#tx .row:nth-child(2) .w { color: var(--rose); }
+
+/* ---- meme 2: aperto de mãos ---- */
+#m2 .hd { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font-size: 84px; }
+#m2 .lab { position: absolute; top: 300px; font-size: 84px; opacity: 0; z-index: 2; }
+#m2 .lab span { background: var(--bege); border-radius: 18px; padding: 0 20px 6px; }
+#armL, #armR { position: absolute; left: 60px; top: 420px; width: 960px; height: 462px; opacity: 0; }
+#armL svg, #armR svg { width: 100%; height: 100%; overflow: visible; }
+#m2 .ft { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-size: 112px; white-space: nowrap; color: var(--rose); opacity: 0; }
+
+/* ---- encerramento ---- */
+#end .t1 { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-family: "Outfit"; font-weight: 300; font-size: 54px; letter-spacing: .04em; }
+#end .t2 { position: absolute; left: 0; right: 0; top: 730px; text-align: center; font-size: 140px; white-space: nowrap; color: var(--rose); line-height: 1; }
+#pill { position: absolute; left: 165px; top: 1000px; width: 750px; height: 140px; opacity: 0; }
+#pill svg { position: absolute; inset: 0; overflow: visible; }
+#pill .in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: "Outfit"; font-weight: 500; font-size: 56px; color: var(--verde); }
+#end .nm { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; font-size: 44px; opacity: 0; }
+#end .nm small { display: block; font-family: "Outfit"; font-weight: 300; font-size: 30px; margin-top: 6px; letter-spacing: .06em; }
+
+/* legendas: bloco inteiro com fade (nunca palavra por palavra). Linha pequena Alice + palavra de ênfase grande */
+#caps { position: absolute; left: 60px; right: 60px; top: 1290px; height: 260px; }
+.chunk { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; opacity: 0; }
+.chunk .sm { display: inline-block; font-size: 58px; line-height: 1.15; color: var(--verde); background: var(--bege); border-radius: 20px; padding: 2px 26px 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18); white-space: nowrap; }
+.chunk .bg { display: inline-block; font-family: "Instrument Serif", serif; font-style: italic; font-size: 124px; line-height: 1; color: var(--rose); background: var(--bege);
+  border-radius: 28px; padding: 4px 38px 16px; box-shadow: 0 12px 34px rgba(0,0,0,.2); white-space: nowrap; margin-top: -6px; }
+.chunk br + .bg { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{{DUR}}" data-fps="30">
+
+  <div id="bgdeco">
+    <div class="blob" style="left:-180px;top:-160px;width:520px;height:520px"></div>
+    <div class="blob" style="left:820px;top:1500px;width:480px;height:480px"></div>
+  </div>
+  <div id="camShadow"></div>
+  <div id="camFrame"></div>
+  <div class="cam"><div class="zoom"><video id="vid" class="clip" src="tight.mp4" muted playsinline data-start="0" data-duration="{{VDUR}}" data-track-index="1"></video></div></div>
+
+  <div class="layer" id="ui">
+    <!-- gancho acima da cabeça -->
+    <div id="hook" style="opacity:1"><span class="pill ser">avaliação <span class="x">×</span> terapia</span></div>
+
+    <!-- ícones acima da cabeça -->
+    <div class="ico" id="icSearch">{{i:search}}</div>
+    <div class="ico" id="icBrain">{{i:brain}}</div>
+    <div class="ico" id="icFeet">{{i:footprints}}</div>
+    <div id="tline"><div class="bar"></div>
+      <div class="dot" style="left:40px"></div><div class="dot" style="left:390px"></div><div class="dot" style="left:740px"></div>
+      <div class="lab ser" style="left:60px"><span>começo</span></div><div class="lab ser" style="left:390px"><span>meio</span></div><div class="lab ser" style="left:720px"><span>fim</span></div>
+    </div>
+    <div id="inf"><svg viewBox="0 0 500 240">
+      <path d="M250 120 C 190 20, 40 20, 40 120 C 40 220, 190 220, 250 120 C 310 20, 460 20, 460 120 C 460 220, 310 220, 250 120 Z" fill="none" stroke="#FDF3E5" stroke-width="30" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="infp"/>
+      <path d="M250 120 C 190 20, 40 20, 40 120 C 40 220, 190 220, 250 120 C 310 20, 460 20, 460 120 C 460 220, 310 220, 250 120 Z" fill="none" stroke="#C27B6D" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="infp"/>
+    </svg></div>
+
+    <!-- MEME 1: o dilema dos dois botões (desenho original) -->
+    <div class="scene" id="m1">
+      <div class="hd ser" id="m1hd">qual a diferença entre…</div>
+      <div class="btn" id="b1"><div class="lb ser"><div>avaliação<small>neuropsicológica</small></div></div><div class="base"><i></i><b></b></div></div>
+      <div class="btn" id="b2"><div class="lb ser"><div>terapia</div></div><div class="base"><i></i><b></b></div></div>
+      <div id="face"><svg viewBox="0 0 140 140">
+        <circle cx="70" cy="74" r="58" fill="#FDF3E5" stroke="#516B5E" stroke-width="5"/>
+        <circle cx="50" cy="70" r="6" fill="#516B5E"/><circle cx="90" cy="70" r="6" fill="#516B5E"/>
+        <ellipse cx="38" cy="90" rx="10" ry="6" fill="#E3BBAE"/><ellipse cx="102" cy="90" rx="10" ry="6" fill="#E3BBAE"/>
+        <path d="M52 104 Q 62 96 70 104 Q 78 112 88 104" fill="none" stroke="#516B5E" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 50 L 58 56 M100 50 L 82 56" stroke="#516B5E" stroke-width="5" stroke-linecap="round"/>
+        <path id="drop" d="M116 24 C 108 38, 106 46, 116 50 C 126 46, 124 38, 116 24 Z" fill="#9CC3C9"/>
+      </svg></div>
+      <div id="q">a dúvida de muita gente</div>
+    </div>
+
+    <!-- cena só de texto -->
+    <div class="scene" id="tx"><div class="plate"></div><div class="blk">
+      <div class="row" id="r1"><span class="n">01</span><span class="w ser">atenção</span></div>
+      <div class="row" id="r2"><span class="n">02</span><span class="w ser">memória</span></div>
+      <div class="row" id="r3"><span class="n">03</span><span class="w ser">organização</span></div>
+    </div></div>
+
+    <!-- MEME 2: o aperto de mãos (desenho original) -->
+    <div class="scene" id="m2">
+      <div class="hd ser" id="m2hd">e muitas vezes…</div>
+      <div id="armL"><svg viewBox="0 0 1080 520">
+        <line x1="40" y1="500" x2="420" y2="250" stroke="#C27B6D" stroke-width="150" stroke-linecap="round"/>
+        <ellipse cx="500" cy="215" rx="105" ry="78" fill="#EFC2A8" transform="rotate(-25 500 215)"/>
+        <path d="M455 175 q 40 -20 85 0 M445 210 q 45 -18 95 2 M450 245 q 40 -14 80 2" fill="none" stroke="#C99A82" stroke-width="7" stroke-linecap="round"/>
+      </svg></div>
+      <div id="armR"><svg viewBox="0 0 1080 520">
+        <line x1="1040" y1="500" x2="660" y2="250" stroke="#516B5E" stroke-width="150" stroke-linecap="round"/>
+        <ellipse cx="585" cy="230" rx="100" ry="74" fill="#F3CDB6" transform="rotate(25 585 230)"/>
+        <path d="M545 200 q 45 -10 90 10 M540 238 q 45 -8 90 12" fill="none" stroke="#C99A82" stroke-width="7" stroke-linecap="round"/>
+      </svg></div>
+      <div class="lab ser" id="labL" style="left:90px"><span>avaliação</span></div>
+      <div class="lab ser" id="labR" style="left:700px"><span style="color:#516B5E">terapia</span></div>
+      <div class="ft ser" id="m2ft">uma ajuda a outra</div>
+    </div>
+
+    <!-- encerramento -->
+    <div class="scene" id="end"><div class="plate"></div>
+      <div class="t1" id="e1">avaliação + terapia</div>
+      <div class="t2 ser" id="e2">uma ajuda a outra</div>
+      <div id="pill">
+        <svg viewBox="0 0 750 140"><rect id="hRect" x="3" y="3" width="744" height="134" rx="67" fill="rgba(255,255,255,.55)" stroke="#516B5E" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+        <div class="in">{{HANDLE}}</div>
+      </div>
+      <div class="nm" id="e3">Psicóloga Natália Giasson<small>CRP 12/25484</small></div>
+    </div>
+
+    <div class="layer" id="stars"></div>
+  </div>
+
+  <div id="caps"></div>
+  <audio id="voice" src="tight.mp4" data-start="0" data-duration="{{VDUR}}" data-track-index="10" data-volume="1"></audio>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="painel_dados.js"></script>
+<script>
+(function () {
+  const PN = window.PAINEL || {};
+  const VD = {{VDUR}};
+  const tl = gsap.timeline({ paused: true });
+  const P = (s) => document.querySelector(s);
+
+  // ---------- LEGENDAS (manuais; o painel pode sobrescrever em legendas.blocos) ----------
+  // [início, fim, linha pequena, palavra de ênfase]
+  const DEF_CAPS = [
+    [0.00, 1.28, "me perguntam", "muito"],
+    [5.06, 5.84, "a avaliação", ""],
+    [5.86, 6.68, "", "investiga"],
+    [6.72, 7.56, "ela tem começo,", ""],
+    [7.58, 8.12, "meio e fim", ""],
+    [8.16, 9.12, "e mostra como você", ""],
+    [9.14, 9.78, "", "funciona"],
+    [11.98, 13.10, "a terapia", "acompanha"],
+    [13.14, 14.24, "é um espaço", "contínuo"],
+    [14.26, 14.94, "para entender", ""],
+    [14.96, 16.54, "o que você", "sente e vive"],
+  ];
+  const CAPS = (PN.legendas && Array.isArray(PN.legendas.blocos) && PN.legendas.blocos.length)
+    ? PN.legendas.blocos.filter((b) => !b.oculto).map((b) => [b.ini, b.fim, b.texto || "", b.destaque || ""]) : DEF_CAPS;
+  const capsEl = P("#caps");
+  CAPS.forEach(([t0, t1, sm, bg], ci) => {
+    const el = document.createElement("div"); el.className = "chunk";
+    if (sm) { const s = document.createElement("span"); s.className = "sm"; s.textContent = sm; el.appendChild(s); }
+    if (sm && bg) el.appendChild(document.createElement("br"));
+    if (bg) { const b = document.createElement("span"); b.className = "bg"; b.textContent = bg; el.appendChild(b); }
+    capsEl.appendChild(el);
+    const tIn = Math.max(0, t0 - 0.04);
+    const dIn = Math.max(0.06, Math.min(0.2, (t1 - tIn) * 0.4));
+    const tOut = Math.max(tIn + dIn, t1 - 0.1);
+    const dOut = Math.max(0.04, Math.min(0.1, t1 - tOut));
+    if (t0 > 0.01) tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dIn, ease: "power2.out", immediateRender: false }, tIn);
+    else el.style.opacity = 1;
+    tl.fromTo(el, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: dOut, ease: "power1.in", immediateRender: false }, tOut);
+  });
+
+  // ---------- ESTRELINHAS ----------
+  const SPK = "M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z";
+  const COL = { r: "#C27B6D", b: "#FDF3E5", v: "#516B5E", c: "#E3BBAE" };
+  let sid = 0;
+  function star(x, y, size, col, t0, t1, rot = 0) {
+    const d = document.createElement("div"); d.className = "star"; d.id = "st" + (sid++);
+    d.style.left = x + "px"; d.style.top = y + "px"; d.style.width = d.style.height = size + "px"; d.style.margin = (-size / 2) + "px 0 0 " + (-size / 2) + "px";
+    d.innerHTML = `<svg viewBox="0 0 100 100"><path d="${SPK}" fill="${COL[col] || col}" stroke="${col === "b" ? "#C27B6D" : "none"}" stroke-width="${col === "b" ? 3 : 0}"/></svg>`;
+    P("#stars").appendChild(d);
+    tl.fromTo(d, { opacity: 0, scale: 0, rotation: rot - 60 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.4, ease: "back.out(2.2)", immediateRender: false }, t0);
+    const n = Math.max(0, Math.floor((t1 - t0 - 0.5) / 0.7));
+    if (n) tl.to(d, { scale: 0.78, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t0 + 0.4);
+    tl.to(d, { opacity: 0, scale: 0.4, duration: 0.18, ease: "power2.in" }, t1 - 0.18);
+  }
+  // grupo de estrelas em volta de um ponto
+  const burst = (x, y, t0, t1, s = 1) => {
+    star(x - 230 * s, y - 40 * s, 70 * s, "r", t0, t1, 0);
+    star(x + 240 * s, y - 70 * s, 54 * s, "b", t0 + 0.06, t1, 15);
+    star(x + 200 * s, y + 70 * s, 34 * s, "v", t0 + 0.12, t1, -10);
+    star(x - 190 * s, y + 80 * s, 30 * s, "c", t0 + 0.16, t1, 20);
+  };
+
+  // ---------- CÂMERA ----------
+  const punch = (t, S) => tl.fromTo(".zoom", { scale: S * 1.07 }, { scale: S, duration: 0.32, ease: "power2.out", immediateRender: false }, t);
+  tl.fromTo(".zoom", { scale: 1 }, { scale: 1.06, duration: 1.3, ease: "none", immediateRender: false }, 0);
+  const DEF_Z = [[5.06, 1.15], [6.72, 1.0], [8.16, 1.1], [9.14, 1.28], [11.98, 1.0], [13.14, 1.12], [14.26, 1.0], [15.46, 1.16]];
+  (PN.zooms && PN.zooms.length ? PN.zooms : DEF_Z).forEach(([t, s]) => punch(t, s));
+
+  function split(t0, t1) { // vídeo vira card embaixo; topo livre para o meme
+    tl.set(".zoom", { scale: 1 }, t0);
+    tl.fromTo(".cam", { scale: 1, y: 0, clipPath: "inset(0px round 0px)" },
+      { scale: 0.5, y: 420, clipPath: "inset(0px round 72px)", duration: 0.5, ease: "power3.inOut", immediateRender: false }, t0);
+    tl.fromTo(["#camShadow", "#camFrame"], { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t0 + 0.3);
+    if (t1 != null) { tl.set(".cam", { scale: 1, y: 0, clipPath: "inset(0px round 0px)" }, t1); tl.set(["#camShadow", "#camFrame"], { opacity: 0 }, t1); }
+  }
+  const scene = (sel, t0, t1) => { tl.set(sel, { opacity: 1 }, t0); if (t1 != null) tl.set(sel, { opacity: 0 }, t1); };
+  const rise = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: d, ease: "power3.out", immediateRender: false }, t);
+  const pop = (sel, t0, t1) => { tl.fromTo(sel, { opacity: 0, y: -24, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.8)", immediateRender: false }, t0);
+    if (t1 != null) tl.to(sel, { opacity: 0, scale: 0.9, duration: 0.14, ease: "power2.in" }, t1 - 0.14); };
+
+  // ---------- CENAS ----------
+  // 0 — gancho: "avaliação × terapia" acima da cabeça, já no 1º quadro
+  tl.fromTo("#hook", { scale: 1.06 }, { scale: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, 0);
+  tl.to("#hook", { opacity: 0, duration: 0.12 }, 1.18);
+  star(170, 330, 80, "r", 0, 1.3, 0); star(915, 300, 56, "b", 0.08, 1.3, 15); star(880, 470, 36, "v", 0.16, 1.3, -10);
+
+  // 1,30–4,95 — MEME 1 (tela dividida): os dois botões
+  split(1.30, 4.95); scene("#m1", 1.30, 4.95);
+  rise("#m1hd", 1.32, 0.3);
+  pop("#b1", 2.82); pop("#b2", 4.38);
+  tl.fromTo("#b1 .base b", { y: 0 }, { y: 18, duration: 0.12, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false }, 3.05);
+  tl.fromTo("#face", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 1.92);
+  tl.fromTo("#drop", { y: -6, opacity: 0 }, { y: 10, opacity: 1, duration: 0.5, ease: "power1.in", immediateRender: false }, 2.3);
+  tl.fromTo("#face", { x: 0 }, { x: 8, duration: 0.07, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, 4.38);
+  rise("#q", 2.36, 0.3);
+  star(110, 470, 60, "r", 2.82, 4.95, 0); star(980, 470, 60, "v", 4.38, 4.95, 10);
+
+  // 5,06–9,80 — pessoa + ícones acima da cabeça
+  pop("#icSearch", 5.86, 6.70); burst(540, 400, 5.86, 6.70, 0.9);
+  tl.set("#tline", { opacity: 1 }, 7.00); tl.set("#tline", { opacity: 0 }, 8.14);
+  tl.fromTo("#tline .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.95, ease: "power2.inOut", immediateRender: false }, 7.04);
+  [[0, 7.04], [1, 7.60], [2, 7.88]].forEach(([i, t]) => {
+    tl.fromTo(document.querySelectorAll("#tline .dot")[i], { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, t);
+    tl.fromTo(document.querySelectorAll("#tline .lab")[i], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, t);
+  });
+  pop("#icBrain", 9.14, 9.82); burst(540, 400, 9.14, 9.82, 1);
+
+  // 9,80–11,96 — cena só de texto: atenção / memória / organização
+  scene("#tx", 9.80, 11.96);
+  tl.fromTo("#tx .blk", { scale: 1.07 }, { scale: 1, duration: 0.32, ease: "power2.out", immediateRender: false }, 9.80);
+  tl.fromTo("#tx .blk", { scale: 1 }, { scale: 1.035, duration: 1.8, ease: "none", immediateRender: false }, 10.13);
+  [["#r1", 9.84], ["#r2", 10.44], ["#r3", 11.04]].forEach(([s, t]) =>
+    tl.fromTo(s, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.26, ease: "power3.out", immediateRender: false }, t));
+  star(150, 600, 70, "r", 9.84, 11.96, 0); star(930, 860, 56, "v", 10.44, 11.96, 15); star(170, 1150, 46, "c", 11.04, 11.96, -10);
+
+  // 11,98–16,55 — pessoa + "acompanha" (pegadas), "contínuo" (infinito), "sente e vive" (estrelinhas)
+  pop("#icFeet", 12.40, 13.12);
+  tl.set("#inf", { opacity: 1 }, 13.62); tl.set("#inf", { opacity: 0 }, 14.26);
+  tl.to(".infp", { attr: { "stroke-dashoffset": 0 }, duration: 0.55, ease: "power2.inOut" }, 13.64);
+  burst(540, 420, 15.46, 16.55, 1.05);
+
+  // 16,58–19,02 — MEME 2 (tela dividida): o aperto de mãos
+  split(16.58, null); scene("#m2", 16.58, VD);
+  rise("#m2hd", 16.60, 0.3);
+  tl.fromTo("#armL", { opacity: 1, x: -620 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out", immediateRender: false }, 17.80);
+  tl.fromTo("#armR", { opacity: 1, x: 620 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out", immediateRender: false }, 17.80);
+  rise("#labL", 16.75, 0.26); rise("#labR", 16.95, 0.26);
+  tl.to("#m2hd", { opacity: 0, y: -16, duration: 0.14, ease: "power2.in" }, 17.98);
+  tl.fromTo(["#armL", "#armR"], { y: 0 }, { y: 16, duration: 0.09, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 18.16);
+  rise("#m2ft", 18.14, 0.28);
+  burst(540, 600, 18.14, VD, 1.15);
+
+  // encerramento (≤ 1,1 s depois da última palavra)
+  scene("#end", VD);
+  tl.set(".cam", { opacity: 0 }, VD); tl.set(["#camShadow", "#camFrame"], { opacity: 0 }, VD);
+  rise("#e1", VD + 0.02, 0.24); rise("#e2", VD + 0.08, 0.3);
+  tl.fromTo("#pill", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, VD + 0.22);
+  tl.to("#hRect", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.inOut" }, VD + 0.26);
+  rise("#e3", VD + 0.36, 0.26);
+  star(150, 700, 70, "r", VD + 0.05, VD + 1.3, 0); star(930, 660, 54, "v", VD + 0.12, VD + 1.3, 15); star(900, 1000, 40, "c", VD + 0.2, VD + 1.3, -10);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</div>
+</body>
+</html>

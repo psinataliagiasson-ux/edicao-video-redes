@@ -20,3 +20,10 @@ kit/template/public/
 .env
 *.key
 secrets*
+
+# saídas de trabalho dos projetos
+*/comp/public/
+*.log
+qc*.jpg
+folha*.jpg
+grade*.jpg
