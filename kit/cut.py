@@ -8,7 +8,10 @@ Uso:
 --crop  recorte ffmpeg (w:h:x:y) quando o vídeo não é 9:16 (aplicado antes do scale)
 --boost dB extras para voz baixa (ex.: 10)
 """
-import argparse, json, subprocess, os, tempfile
+import argparse, json, subprocess, os, tempfile, re
+# ffmpeg 7+ usa "-/filter_complex arquivo"; ffmpeg 6 usa "-filter_complex_script arquivo"
+_v = re.search(r"version (?:n)?(\d+)", subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True).stdout)
+FCFLAG = "-/filter_complex" if (_v and int(_v.group(1)) >= 7) else "-filter_complex_script"
 
 p = argparse.ArgumentParser()
 p.add_argument("src"); p.add_argument("keep"); p.add_argument("out")
@@ -32,7 +35,7 @@ fc += (f"[ca]atempo={a.speed},highpass=f=80,afftdn=nf=-30,volume={a.boost}dB,"
        f"acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,alimiter=limit=0.9[ao]")
 fcfile = os.path.join(tempfile.gettempdir(), "_cut_fc.txt")
 open(fcfile, "w").write(fc)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.src, "-/filter_complex", fcfile, "-map", "[vo]", "-map", "[ao]",
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.src, FCFLAG, fcfile, "-map", "[vo]", "-map", "[ao]",
                 "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-g", "30", "-keyint_min", "30", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.out], check=True)
 print(f"ok -> {a.out}  (~{sum(e - s for s, e in keep) / a.speed:.1f}s)")
