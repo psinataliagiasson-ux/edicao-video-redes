@@ -21,12 +21,15 @@ estética padrão (#f5f5f7 / Geist / #0071e3).
 - Arquivos em `biblioteca/fontes/` (`alice-latin-400`, `instrument-serif-latin-400(-italic)`, `outfit-latin-var`).
 
 ## Tom e gosto (pedido da dona)
-- Referência: edição limpa no estilo de @bonatelli.michelli.
-- Legenda na área segura do Instagram (y ≈ 1300–1520), foco nas palavras de atenção: linha pequena em pílula bege +
-  palavra de ênfase grande em itálico rosé.
+- Referência: @bonatelli.michelli (prints enviados). O que levamos de lá: pessoa sempre em tela cheia; legenda
+  serifada clara **sem caixa**, na altura do peito; card de "lição" em vidro bege com rótulo em caixa-alta e itens ✓
+  no canto de cima; meme como card com borda branca e leve inclinação acima da cabeça; palavras grandes na cor de
+  destaque (rosé) acima da cabeça.
+- Legenda na área segura do Instagram (y ≈ 1300–1540), foco nas palavras de atenção: linha pequena em Alice bege +
+  palavra de ênfase grande em Instrument Serif itálica bege, ambas com sombra suave (sem pílula).
 - Texto em minúsculas, delicado.
-- **Memes: mínimo 1, máximo 2 por vídeo**, só quando o contexto pedir. Ela autorizou memes conhecidos (imagem
-  original do meme); sem o arquivo do meme, desenhamos uma versão nas cores da marca.
+- **Memes: mínimo 1, máximo 2 por vídeo**, só quando o contexto pedir. Ela autorizou memes conhecidos: modelos
+  do imgflip (i.imgflip.com / imgflip.com/s/meme/<Nome>.jpg), com rótulos nossos. Nada de meme violento ou ofensivo.
 - **Elementos fofos**: estrelinhas de 4 pontas (rosé/bege/verde) nos ganchos e nas palavras fortes.
 - Encerramento: frase-tese + pílula com o @ (**@psinataliagiasson_**, com sublinhado no fim) + "Psicóloga Natália Giasson · CRP 12/25484".
 - Ela é psicóloga: nada de prometer resultado, diagnosticar ou inventar dado clínico no texto exibido.
