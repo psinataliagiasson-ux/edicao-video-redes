@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "painel",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["painel/server.mjs"],
+      "port": 4321
+    }
+  ]
+}

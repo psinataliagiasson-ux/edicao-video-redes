@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mesa de edição</title>
+<link rel="icon" href="symbol.svg" />
+<link rel="stylesheet" href="style.css" />
+<!-- tema/preferências antes de pintar, para não piscar -->
+<script>try { const p = JSON.parse(localStorage.getItem("mesa.prefs") || "{}"); const d = document.documentElement;
+  const t = p.tema || "noite"; d.dataset.tema = t === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "gelo" : "noite") : t;
+  d.dataset.acento = p.acento || "blue"; d.dataset.texto = p.texto || "m"; d.dataset.densidade = p.densidade || "conf"; d.dataset.lado = p.lado || "dir"; } catch (e) {}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M18 6l-9 6 9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" fill="currentColor"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 17-3-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-safe" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 7h12M6 16h12" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7H5V3M5.5 7.5A8 8 0 1 1 4 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="brand">
+    <img src="symbol.svg" alt="" class="logo" />
+    <div class="brandtx">
+      <span class="app">Mesa de edição</span>
+      <select id="projeto" aria-label="Projeto"></select>
+    </div>
+  </div>
+  <div class="versao">
+    <label for="versao">Versão</label>
+    <select id="versao"></select>
+  </div>
+  <div class="topctl">
+    <span id="status" class="pill">…</span>
+    <button id="btnAplicar" class="aplicar"><svg><use href="#i-zap"/></svg>Aplicar agora <span id="nApl" class="badge">0</span></button>
+    <button id="btnEnviar" class="primary"><svg><use href="#i-send"/></svg>Enviar para o editor <span id="nPend" class="badge">0</span></button>
+    <button id="btnAtalhos" class="icone" title="Atalhos do teclado (?)" aria-label="Atalhos do teclado"><svg><use href="#i-help"/></svg></button>
+    <button id="btnPrefs" class="icone" title="Personalizar a mesa" aria-label="Personalizar a mesa"><svg><use href="#i-gear"/></svg></button>
+  </div>
+</header>
+<div id="titulo" hidden></div>
+<div id="banner" hidden></div>
+
+<main id="main">
+  <section id="stage">
+    <div id="screen">
+      <video id="vid" playsinline preload="auto"></video>
+      <div id="seguras" hidden><i class="topo"></i><i class="base"></i><i class="lado"></i><span>Áreas seguras do Reels: o que fica embaixo das faixas pode ser coberto pela interface do Instagram</span></div>
+      <div id="regioes"></div>
+      <canvas id="draw"></canvas>
+      <div id="drawHint" hidden>Arraste para marcar a área · <kbd>Enter</kbd> quadro inteiro · <kbd>Esc</kbd> cancelar</div>
+    </div>
+    <div id="transport">
+      <div class="grupo">
+        <button id="bPrev" class="icone" title="1 quadro para trás (←)" aria-label="Quadro anterior"><svg><use href="#i-prev"/></svg></button>
+        <button id="bPlay" class="play" title="Tocar / pausar (espaço)" aria-label="Tocar ou pausar"><svg class="ip"><use href="#i-play"/></svg><svg class="ipa"><use href="#i-pause"/></svg></button>
+        <button id="bNext" class="icone" title="1 quadro para frente (→)" aria-label="Próximo quadro"><svg><use href="#i-next"/></svg></button>
+        <span id="tc" class="tempo">00:00.00</span>
+      </div>
+      <span class="sp"></span>
+      <div class="grupo">
+        <label class="tog" title="Toca o master (só voz) com os SFX do painel, para ouvir o ajuste antes de renderizar"><input type="checkbox" id="sfxLive" /><svg><use href="#i-sound"/></svg>Prévia SFX</label>
+        <button id="bSeguras" class="icone" title="Mostrar as áreas seguras do Reels (S)" aria-label="Áreas seguras"><svg><use href="#i-safe"/></svg></button>
+        <button id="bMark" class="accent" title="Marcar este quadro com um comentário (F)"><svg><use href="#i-mark"/></svg>Marcar quadro</button>
+        <button id="bFull" title="Ver o vídeo em tela cheia (T) · Esc para sair"><svg><use href="#i-full"/></svg><span class="lbl">Tela cheia</span></button>
+        <button id="bBaixar" title="Baixar o arquivo original da versão escolhida, sem recompressão"><svg><use href="#i-down"/></svg>Baixar</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="sideGrip" class="grip v" title="Arraste para mudar a largura do painel" aria-hidden="true"></div>
+
+  <aside id="side">
+    <nav id="tabs">
+      <button data-tab="editar" class="on">Editar</button>
+      <button data-tab="feedback">Comentários <span id="nFb" class="badge">0</span></button>
+      <button data-tab="capa">Capa</button>
+      <button data-tab="pedido">Pedido</button>
+      <button data-tab="geral">Geral</button>
+    </nav>
+    <div id="tab-editar" class="tab on"></div>
+    <div id="tab-feedback" class="tab"></div>
+    <div id="tab-capa" class="tab"></div>
+    <div id="tab-pedido" class="tab"></div>
+    <div id="tab-geral" class="tab"></div>
+  </aside>
+</main>
+
+<section id="tlWrap">
+  <div id="tlGrip" class="grip h" title="Arraste para mudar a altura da timeline" aria-hidden="true"></div>
+  <div id="tlBar">
+    <span class="tltit">Timeline</span>
+    <span class="sp"></span>
+    <select id="addTrack" aria-label="Trilha para adicionar">
+      <option value="legendas">Legenda</option><option value="cenas">Cena</option><option value="zooms">Zoom</option><option value="sfx">Efeito sonoro</option>
+    </select>
+    <button id="bAdd" title="Adicionar na trilha escolhida, onde está o cursor"><svg><use href="#i-plus"/></svg>Adicionar no cursor</button>
+    <span class="sep"></span>
+    <button id="bUndo" class="icone" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg><use href="#i-undo"/></svg></button>
+    <button id="bZoomOut" class="icone" title="Afastar (−)" aria-label="Afastar a timeline"><svg><use href="#i-minus"/></svg></button>
+    <input type="range" id="tlZoom" min="0" max="100" value="40" aria-label="Zoom da timeline" />
+    <button id="bZoomIn" class="icone" title="Aproximar (+)" aria-label="Aproximar a timeline"><svg><use href="#i-plus"/></svg></button>
+  </div>
+  <div id="tl">
+    <div id="tlLabels"></div>
+    <div id="tlScroll"><div id="tlInner"><div id="ruler"></div><div id="tracks"></div><div id="playhead"><span id="phTag"></span></div></div></div>
+  </div>
+</section>
+
+<div id="modal" hidden><div class="box" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

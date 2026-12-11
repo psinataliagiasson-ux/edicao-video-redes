@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<!--
+  CAPA — modelo (1080x1920). Veja docs/capa.md.
+  - Fundo: fundo.jpg/png (quadro do vídeo ou imagem importada, já tratada com `kit/capa.py tratar`).
+    Sem imagem ("criar do zero"): apague o <img id="fundo"> e use o fundo escuro + composição tipográfica.
+  - Tudo que importa fica DENTRO do recorte 3:4 do perfil: y 240–1680 (guia tracejada só aparece com ?guia).
+  - Fustat 800 (título) x Fustat 300 (contraponto), Inter Tight (rótulo), branco + um destaque (#00BAFF), logo opcional.
+  EDITE AQUI: textos, cores de destaque, posição do bloco (#bloco top) e foco da imagem (object-position).
+-->
+<style>
+@font-face { font-family: "Fustat"; src: url("fonts/fustat-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: block; }
+@font-face { font-family: "Fustat"; src: url("fonts/fustat-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: block; }
+@font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: block; }
+:root { --night: #081220; --sky: #00BAFF; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+#fundo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; object-position: 50% 50%; }
+/* leitura do texto: escurece só a parte de baixo, de forma suave (sem faixa chapada) */
+#sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,18,32,0) 45%, rgba(8,18,32,.55) 72%, rgba(8,18,32,.78) 100%); }
+#logo { position: absolute; left: 96px; top: 300px; height: 64px; }
+#bloco { position: absolute; left: 96px; right: 96px; top: 1290px; color: #fff; }
+.rot { font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: .16em; text-transform: uppercase; color: var(--sky); margin-bottom: 22px; }
+.t1 { font-family: "Fustat", sans-serif; font-weight: 800; font-size: 150px; line-height: .9; letter-spacing: -0.045em; }
+.t2 { font-family: "Fustat", sans-serif; font-weight: 300; font-size: 96px; line-height: 1; letter-spacing: -0.03em; margin-top: 10px; }
+.t2 b { font-weight: 800; color: var(--sky); }
+#guia { position: absolute; left: 0; right: 0; top: 240px; height: 1440px; border: 3px dashed rgba(255,255,255,.6); display: none; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="capa" data-start="0" data-width="1080" data-height="1920" data-duration="1" data-fps="30">
+  <img id="fundo" src="fundo.jpg" alt="">
+  <div id="sombra"></div>
+  <img id="logo" src="logo-white.svg" alt="" onerror="this.remove()">
+  <div id="bloco">
+    <div class="rot">em breve</div>
+    <div class="t1">Menos ruído.</div>
+    <div class="t2">Mais <b>ideias.</b></div>
+  </div>
+  <div id="guia"></div>
+<script>
+  if (location.search.includes("guia")) document.getElementById("guia").style.display = "block";
+  window.__timelines = window.__timelines || {};
+</script>
+</div>
+</body>
+</html>
