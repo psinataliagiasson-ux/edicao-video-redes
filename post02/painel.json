@@ -2,34 +2,181 @@
   "titulo": "3 permissões para as festas",
   "fonte": "bruto.mp4",
   "video": "../post02_3-permissoes-festas.mp4",
-  "videosRaiz": ["post02"],
+  "videosRaiz": [
+    "post02"
+  ],
   "composicao": "comp/src/index.html",
   "palavras": "words2.json",
   "velocidade": 1.07,
   "sfxK": 1.8,
   "duracao": 16.4,
-  "marca": { "cores": { "rose": "#C27B6D", "bege": "#FDF3E5", "verde": "#516B5E" }, "fontes": ["Alice", "Instrument Serif itálica", "Outfit"], "perfil": "@psinataliagiasson_" },
-  "legendas": { "maxPalavras": 3, "ocultar": [[11.18, 13.46], [15.28, 16.4]],
-    "destaque": ["deste ano", "três permissões", "sair mais cedo", "não ir", "confraternizações", "assunto", "namoro", "trabalho", "peso", "com a relação"],
-    "correcoes": { "a cuidado": "é cuidado" } },
+  "marca": {
+    "cores": {
+      "rose": "#C27B6D",
+      "bege": "#FDF3E5",
+      "verde": "#516B5E"
+    },
+    "fontes": [
+      "Alice",
+      "Instrument Serif itálica",
+      "Outfit"
+    ],
+    "perfil": "@psinataliagiasson_"
+  },
+  "legendas": {
+    "maxPalavras": 3,
+    "ocultar": [
+      [
+        11.18,
+        13.46
+      ],
+      [
+        15.28,
+        16.4
+      ]
+    ],
+    "destaque": [
+      "deste ano",
+      "três permissões",
+      "sair mais cedo",
+      "não ir",
+      "confraternizações",
+      "assunto",
+      "namoro",
+      "trabalho",
+      "peso",
+      "com a relação"
+    ],
+    "correcoes": {
+      "a cuidado": "é cuidado"
+    }
+  },
   "cenas": [
-    { "id": "gancho", "nome": "\"para as festas ✦ 3 permissões\" grande em rosé", "tipo": "palavras grandes", "ini": 0, "fim": 2.54, "fixa": true },
-    { "id": "meme1", "nome": "meme Homer some no arbusto (sair · mais · cedo)", "tipo": "meme (card)", "ini": 2.56, "fim": 4.32, "fixa": true },
-    { "id": "licao", "nome": "card \"as 3 permissões\" ✓ sair mais cedo / não ir a todas / mudar de assunto", "tipo": "card de lição", "ini": 4.24, "fim": 8.4, "fixa": true },
-    { "id": "meme2", "nome": "meme do macaco + \"e o namoro? e o trabalho? e o peso?\"", "tipo": "meme (card)", "ini": 8.4, "fim": 11.18, "fixa": true },
-    { "id": "limite", "nome": "\"limite\" / \"também é cuidado\" grande em rosé", "tipo": "palavras grandes", "ini": 11.26, "fim": 13.48, "fixa": true },
-    { "id": "fim", "nome": "encerramento + @", "tipo": "placa", "ini": 15.28, "fim": 16.4, "fixa": true }
+    {
+      "id": "gancho",
+      "nome": "\"permissões que uma psicóloga te dá para as festas de fim de ano\"",
+      "tipo": "palavras grandes",
+      "ini": 0,
+      "fim": 3.0,
+      "fixa": true
+    },
+    {
+      "id": "meme1",
+      "nome": "meme Homer some no arbusto (sair · mais · cedo)",
+      "tipo": "meme (card)",
+      "ini": 3.0,
+      "fim": 4.32,
+      "fixa": true
+    },
+    {
+      "id": "licao",
+      "nome": "card \"as 3 permissões\" ✓ sair mais cedo / não ir a todas / mudar de assunto",
+      "tipo": "card de lição",
+      "ini": 4.24,
+      "fim": 8.4,
+      "fixa": true
+    },
+    {
+      "id": "meme2",
+      "nome": "meme do macaco + \"e o namoro? e o trabalho? e o peso?\"",
+      "tipo": "meme (card)",
+      "ini": 8.4,
+      "fim": 11.18,
+      "fixa": true
+    },
+    {
+      "id": "limite",
+      "nome": "\"limite\" / \"também é cuidado\" grande em rosé",
+      "tipo": "palavras grandes",
+      "ini": 11.26,
+      "fim": 13.48,
+      "fixa": true
+    },
+    {
+      "id": "fim",
+      "nome": "\"qual delas você vai usar?\" + Psicóloga Natália Giasson · CRP 07/41227",
+      "tipo": "placa",
+      "ini": 15.28,
+      "fim": 16.4,
+      "fixa": true
+    }
   ],
-  "zooms": [[1.20, 1.08], [2.56, 1.0], [4.20, 1.12], [5.68, 1.0], [6.50, 1.1], [8.40, 1.0], [11.18, 1.14], [12.38, 1.0], [13.48, 1.16]],
-  "aplicar": { "audio": ["sfx", "sfxK"], "video": ["legendas", "zooms"] },
-  "receitas": {
-    "audio": [{ "cmd": "bash ../kit/finish.sh master.mp4 cues.json 1.8 ../post02_3-permissoes-festas.mp4", "rotulo": "mixar e masterizar" }],
+  "zooms": [
+    [
+      1.2,
+      1.08
+    ],
+    [
+      2.56,
+      1.0
+    ],
+    [
+      4.2,
+      1.12
+    ],
+    [
+      5.68,
+      1.0
+    ],
+    [
+      6.5,
+      1.1
+    ],
+    [
+      8.4,
+      1.0
+    ],
+    [
+      11.18,
+      1.14
+    ],
+    [
+      12.38,
+      1.0
+    ],
+    [
+      13.48,
+      1.16
+    ]
+  ],
+  "aplicar": {
+    "audio": [
+      "sfx",
+      "sfxK"
+    ],
     "video": [
-      { "cmd": "node build.mjs ../words2.json 15.28 @psinataliagiasson_", "cwd": "comp", "rotulo": "montar composição" },
-      { "cmd": "npx hyperframes render public -q high -f 30 -w 4 -o ../master.mp4", "cwd": "comp", "rotulo": "renderizar" },
-      { "cmd": "bash ../kit/finish.sh master.mp4 cues.json 1.8 ../post02_3-permissoes-festas.mp4", "rotulo": "mixar e masterizar" }
+      "legendas",
+      "zooms"
     ]
   },
-  "dadosJs": ["comp/public/painel_dados.js"],
-  "entregas": ["../post02_3-permissoes-festas.mp4"]
+  "receitas": {
+    "audio": [
+      {
+        "cmd": "bash ../kit/finish.sh master.mp4 cues.json 1.8 ../post02_3-permissoes-festas.mp4",
+        "rotulo": "mixar e masterizar"
+      }
+    ],
+    "video": [
+      {
+        "cmd": "node build.mjs ../words2.json 15.28 @psinataliagiasson_",
+        "cwd": "comp",
+        "rotulo": "montar composição"
+      },
+      {
+        "cmd": "npx hyperframes render public -q high -f 30 -w 4 -o ../master.mp4",
+        "cwd": "comp",
+        "rotulo": "renderizar"
+      },
+      {
+        "cmd": "bash ../kit/finish.sh master.mp4 cues.json 1.8 ../post02_3-permissoes-festas.mp4",
+        "rotulo": "mixar e masterizar"
+      }
+    ]
+  },
+  "dadosJs": [
+    "comp/public/painel_dados.js"
+  ],
+  "entregas": [
+    "../post02_3-permissoes-festas.mp4"
+  ]
 }
