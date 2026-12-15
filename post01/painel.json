@@ -201,5 +201,11 @@
   ],
   "entregas": [
     "../post01_avaliacao-x-terapia.mp4"
-  ]
+  ],
+  "fundoEscuro": {
+    "recorte": "matte.mov (hyperframes remove-background)",
+    "script": "python3 ../kit/fundo_escuro.py tight.mp4 matte.mov tight_escuro.mp4 0.55",
+    "exposicao": 0.55,
+    "obs": "a composição usa tight_escuro.mp4 (copiado como public/tight.mp4)"
+  }
 }
