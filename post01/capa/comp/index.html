@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<!-- CAPA post01 (estilo do feed) — no estilo do FEED da Natália (editorial/colagem): papel amassado, sans pesada × leve,
+     serifada itálica condensada, destaque terracota, meme recortado com fita + etiqueta, rótulos miúdos no topo/rodapé.
+     Essencial dentro do recorte 3:4 (y 240–1680). Modelo: post02/capa/comp/index.html. -->
+<style>
+@font-face { font-family: "Fustat"; src: url("fonts/fustat-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: block; }
+@font-face { font-family: "Fustat"; src: url("fonts/fustat-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Fustat"; src: url("fonts/fustat-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: block; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; font-display: block; }
+@font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: block; }
+:root { --ink: #2b2a27; --terra: #B4573A; --oliva: #4F5B3A; --mostarda: #F1E7A6; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ECE9E2; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--ink); }
+#papel { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.mini { position: absolute; font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 21px; letter-spacing: .14em; text-transform: uppercase; color: #5a5852; }
+
+#tit { position: absolute; left: 90px; right: 80px; top: 330px; }
+#tit .l1 { font-family: "Fustat"; font-weight: 300; font-size: 66px; line-height: 1.05; letter-spacing: -0.02em; }
+#tit .l1 b { font-weight: 800; }
+#tit .l2 { font-family: "Fustat"; font-weight: 800; font-size: 168px; line-height: .9; letter-spacing: -0.05em; margin-top: 10px; }
+#tit .l2 .n { color: var(--terra); }
+#tit .l2 .s { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; font-size: 186px; }
+
+/* meme recortado com fita */
+#pol { position: absolute; left: 210px; top: 885px; width: 660px; padding: 16px; background: #fbfaf6; transform: rotate(-2.5deg);
+  box-shadow: 0 18px 40px rgba(40,35,25,.28), 0 2px 6px rgba(40,35,25,.18); }
+#pol img { display: block; width: 100%; }
+.fita { position: absolute; width: 190px; height: 54px; background: rgba(226,214,180,.78); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+/* etiqueta (como no post do gatinho) */
+#tag { position: absolute; left: 150px; top: 1385px; width: 780px; padding: 22px 34px 26px; background: var(--mostarda); transform: rotate(1.6deg);
+  box-shadow: 0 10px 24px rgba(40,35,25,.22); text-align: center;
+  clip-path: polygon(0 4%, 3% 0, 12% 3%, 25% 0, 40% 2%, 55% 0, 70% 3%, 85% 0, 97% 2%, 100% 0, 100% 96%, 96% 100%, 85% 97%, 70% 100%, 55% 98%, 40% 100%, 25% 97%, 10% 100%, 2% 97%, 0 100%); }
+#tag .a { font-family: "Fustat"; font-weight: 300; font-size: 48px; line-height: 1.14; white-space: nowrap; }
+#tag .a b { font-weight: 800; }
+#tag .b { font-family: "Fustat"; font-weight: 500; font-size: 32px; margin-top: 12px; color: #4b483f; }
+#tag .b i { font-family: "Instrument Serif", serif; font-size: 40px; color: var(--terra); }
+#guia { position: absolute; left: 0; right: 0; top: 240px; height: 1440px; border: 3px dashed rgba(0,0,0,.5); display: none; }
+#tit .l2 { font-size: 112px; letter-spacing: -0.045em; }
+#tit .l3 { font-family: "Fustat"; font-weight: 300; font-size: 66px; line-height: 1; margin-top: 6px; letter-spacing: -0.02em; }
+#tit .l3 .s { font-family: "Instrument Serif", serif; font-style: italic; font-size: 140px; color: var(--terra); letter-spacing: -0.02em; }
+#pol .lab { position: absolute; transform: translate(-50%,-50%); text-align: center; font-family: "Fustat"; font-weight: 800; color: #222; line-height: 1.02; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="capa" data-start="0" data-width="1080" data-height="1920" data-duration="1" data-fps="30">
+  <img id="papel" src="papel.png" alt="">
+  <div class="mini" style="left:90px;top:272px">Psicóloga | Natália Giasson</div>
+
+  <div id="tit">
+    <div class="l1">Me perguntam muito:<br>qual a diferença entre</div>
+    <div class="l2">avaliação<br>neuropsicológica</div>
+    <div class="l3">e <span class="s">terapia?</span></div>
+  </div>
+
+  <div id="pol"><img src="botoes.jpg" alt="">
+    <div class="lab" style="left:28.5%;top:29%;font-size:30px;transform:translate(-50%,-50%) rotate(-9deg)">avaliação<br>neuro-<br>psicológica</div>
+    <div class="lab" style="left:65%;top:20%;font-size:44px;transform:translate(-50%,-50%) rotate(-7deg)">terapia</div>
+    <div class="fita" style="left:-50px;top:-18px;transform:rotate(-28deg)"></div>
+    <div class="fita" style="right:-50px;top:-14px;transform:rotate(24deg)"></div>
+  </div>
+
+  <div id="tag">
+    <div class="a">a avaliação <b>investiga</b>.<br>a terapia <b>acompanha</b>.</div>
+    <div class="b">e muitas vezes, uma ajuda a <i>outra</i></div>
+  </div>
+
+  <div class="mini" style="right:90px;top:1640px;font-size:18px">Psicóloga &amp; Neuropsicóloga</div>
+  <div id="guia"></div>
+<script>
+  if (location.search.includes("guia")) document.getElementById("guia").style.display = "block";
+  window.__timelines = window.__timelines || {};
+</script>
+</div>
+</body>
+</html>
