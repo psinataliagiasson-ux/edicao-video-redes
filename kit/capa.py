@@ -13,7 +13,9 @@ Uso:
 import argparse, glob, os, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HF = os.path.join(ROOT, "work", "comp")  # onde estão os node_modules do HyperFrames
+# onde estão os node_modules do HyperFrames: work/comp, kit/template ou o comp/ de algum projeto
+_HF = [os.path.join(ROOT, "work", "comp"), os.path.join(ROOT, "kit", "template")] + sorted(glob.glob(os.path.join(ROOT, "*", "comp")), reverse=True)
+HF = next((d for d in _HF if os.path.isdir(os.path.join(d, "node_modules", "hyperframes"))), _HF[0])
 
 def ff(*a):
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", *a], capture_output=True, text=True)
@@ -59,7 +61,7 @@ def main():
     elif a.cmd == "render":
         comp = os.path.abspath(os.path.join(a.proj, "capa", "comp")); snaps = os.path.join(comp, "_snap")
         shutil.rmtree(snaps, ignore_errors=True)
-        subprocess.run(["npx", "hyperframes", "snapshot", comp, "--at", "0.5", "--no-end", "-o", snaps], cwd=HF, shell=True, check=True)
+        subprocess.run(["npx", "hyperframes", "snapshot", comp, "--at", "0.5", "--no-end", "-o", snaps], cwd=HF, shell=(os.name == "nt"), check=True)
         shot = sorted(glob.glob(os.path.join(snaps, "frame-*.png")))[0]; shutil.copy(shot, a.out); print("ok ->", a.out)
     elif a.cmd == "exportar":
         ff("-i", a.inp, "-frames:v", "1", "-vf", "scale=1080:1920:flags=lanczos,format=yuvj444p", "-q:v", "1", a.out)
