@@ -33,3 +33,13 @@ estética padrão (#f5f5f7 / Geist / #0071e3).
 - **Elementos fofos**: estrelinhas de 4 pontas (rosé/bege/verde) nos ganchos e nas palavras fortes.
 - Encerramento: frase-tese + pílula com o @ (**@psinataliagiasson_**, com sublinhado no fim) + "Psicóloga Natália Giasson · CRP 12/25484".
 - Ela é psicóloga: nada de prometer resultado, diagnosticar ou inventar dado clínico no texto exibido.
+
+## Capas: seguir o FEED real (print enviado em dez/2026)
+O feed não usa o rosé/bege do manual: é editorial / colagem. Para capas (e o que for para a grade), siga isto:
+- **Fundos:** papel amassado claro (`#ECE9E2` com textura), xadrez verde-oliva (`#4F5B3A`), amarelo-mostarda, cinza-areia.
+- **Tipografia:** sans pesada × leve na mesma frase (Fustat 800 / 300); serifada itálica condensada para a palavra-chave
+  (Instrument Serif itálica); às vezes caixa alta pesada ou máquina de escrever.
+- **Destaque:** uma palavra/número em terracota (`#B4573A`).
+- **Rótulos miúdos:** "PSICÓLOGA | NATÁLIA GIASSON" no topo à esquerda; "PSICÓLOGA & NEUROPSICÓLOGA" no rodapé.
+- **Colagem:** meme ou foto recortada com borda branca e fita, etiqueta de papel (mostarda) com borda rasgada embaixo.
+- Gerar o papel: `post02/capa/comp/papel.png` (ruído de baixa + média frequência + grão). Modelo: `post02/capa/comp/index.html`.
