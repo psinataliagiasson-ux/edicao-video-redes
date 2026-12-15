@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<!-- CAPA post02 — "3 permissões para as festas". Identidade da Psi Natália Giasson (rosé/bege/verde, Alice + Instrument Serif + Outfit).
+     Mesmo visual do Reel: palavras grandes em rosé acima da cabeça + estrelinhas. Essencial dentro do recorte 3:4 (y 240–1680). -->
+<style>
+@font-face { font-family: "Alice"; src: url("fonts/alice-latin-400.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; font-display: block; }
+@font-face { font-family: "Outfit"; src: url("fonts/outfit-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+:root { --rose: #C27B6D; --bege: #FDF3E5; --verde: #516B5E; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bege); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#fundo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; transform: scale(1.32); transform-origin: 470px 40px; }
+#sombra { position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(40,28,24,.42) 0%, rgba(40,28,24,.18) 30%, rgba(40,28,24,0) 42%, rgba(40,28,24,0) 70%, rgba(40,28,24,.35) 100%); }
+#topo { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+.rot { font-family: "Outfit"; font-weight: 400; font-size: 60px; letter-spacing: .06em; color: var(--bege); text-shadow: 0 2px 16px rgba(30,20,18,.55); }
+.t1 { font-family: "Instrument Serif", serif; font-style: italic; font-size: 200px; line-height: 1; color: var(--rose); white-space: nowrap; margin-top: 4px;
+  text-shadow: 0 2px 3px rgba(60,30,25,.35), 0 6px 30px rgba(50,25,20,.55), 0 0 60px rgba(253,243,229,.25); }
+#pill { position: absolute; left: 50%; top: 1500px; transform: translateX(-50%); padding: 14px 44px 20px; border-radius: 60px; background: rgba(253,243,229,.94);
+  font-family: "Alice", serif; font-size: 54px; color: var(--verde); white-space: nowrap; box-shadow: 0 16px 40px rgba(40,28,24,.3); }
+#pill i { font-family: "Instrument Serif", serif; font-size: 66px; color: var(--rose); }
+.star { position: absolute; }
+#guia { position: absolute; left: 0; right: 0; top: 240px; height: 1440px; border: 3px dashed rgba(255,255,255,.7); display: none; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="capa" data-start="0" data-width="1080" data-height="1920" data-duration="1" data-fps="30">
+  <img id="fundo" src="fundo.png" alt="">
+  <div id="sombra"></div>
+  <div id="topo"><div class="rot">para as festas ✦</div><div class="t1">3 permissões</div></div>
+  <div id="pill">limite também é <i>cuidado</i></div>
+  <svg class="star" style="left:36px;top:300px;width:70px;height:70px" viewBox="0 0 100 100"><path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z" fill="#C27B6D"/></svg>
+  <svg class="star" style="left:950px;top:330px;width:60px;height:60px" viewBox="0 0 100 100"><path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z" fill="#FDF3E5" stroke="#C27B6D" stroke-width="3"/></svg>
+  <svg class="star" style="left:930px;top:600px;width:40px;height:40px" viewBox="0 0 100 100"><path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z" fill="#516B5E"/></svg>
+  <svg class="star" style="left:140px;top:1450px;width:44px;height:44px" viewBox="0 0 100 100"><path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z" fill="#E3BBAE"/></svg>
+  <div id="guia"></div>
+<script>
+  if (location.search.includes("guia")) document.getElementById("guia").style.display = "block";
+  window.__timelines = window.__timelines || {};
+</script>
+</div>
+</body>
+</html>
