@@ -204,8 +204,8 @@
   ],
   "fundoEscuro": {
     "recorte": "matte.mov (hyperframes remove-background)",
-    "script": "python3 ../kit/fundo_escuro.py tight.mp4 matte.mov tight_escuro.mp4 0.55",
+    "script": "python3 ../kit/fundo_escuro_suave.py tight.mp4 matte.mov tight_escuro.mp4 0.55 -50 24",
     "exposicao": 0.55,
-    "obs": "a composição usa tight_escuro.mp4 (copiado como public/tight.mp4)"
+    "obs": "degradê suave na borda: cabelo sem recorte nem halo (pedido da dona). A composição usa tight_escuro.mp4 como public/tight.mp4"
   }
 }
