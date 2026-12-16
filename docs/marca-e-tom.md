@@ -31,7 +31,7 @@ estética padrão (#f5f5f7 / Geist / #0071e3).
 - **Memes: mínimo 1, máximo 2 por vídeo**, só quando o contexto pedir. Ela autorizou memes conhecidos: modelos
   do imgflip (i.imgflip.com / imgflip.com/s/meme/<Nome>.jpg), com rótulos nossos. Nada de meme violento ou ofensivo.
 - **Elementos fofos**: estrelinhas de 4 pontas (rosé/bege/verde) nos ganchos e nas palavras fortes.
-- Encerramento: frase-tese + pílula com o @ (**@psinataliagiasson_**, com sublinhado no fim) + "Psicóloga Natália Giasson · CRP 12/25484".
+- Encerramento: frase-tese + pílula com o @ (**@psinataliagiasson_**, com sublinhado no fim) + "Psicóloga Natália Giasson · CRP 07/41227".
 - Ela é psicóloga: nada de prometer resultado, diagnosticar ou inventar dado clínico no texto exibido.
 
 ## Capas: seguir o FEED real (print enviado em dez/2026)
