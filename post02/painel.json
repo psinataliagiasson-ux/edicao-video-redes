@@ -9,7 +9,7 @@
   "palavras": "words2.json",
   "velocidade": 1.07,
   "sfxK": 1.8,
-  "duracao": 16.4,
+  "duracao": 15.8,
   "marca": {
     "cores": {
       "rose": "#C27B6D",
@@ -27,12 +27,12 @@
     "maxPalavras": 3,
     "ocultar": [
       [
-        11.18,
-        13.46
+        11.05,
+        12.96
       ],
       [
-        15.28,
-        16.4
+        14.63,
+        15.75
       ]
     ],
     "destaque": [
@@ -48,7 +48,8 @@
       "com a relação"
     ],
     "correcoes": {
-      "a cuidado": "é cuidado"
+      "a cuidado": "é cuidado",
+      "prevenções": "permissões"
     }
   },
   "cenas": [
@@ -57,47 +58,47 @@
       "nome": "\"permissões que uma psicóloga te dá para as festas de fim de ano\"",
       "tipo": "palavras grandes",
       "ini": 0,
-      "fim": 3.0,
+      "fim": 2.88,
       "fixa": true
     },
     {
       "id": "meme1",
       "nome": "meme Homer some no arbusto (sair · mais · cedo)",
       "tipo": "meme (card)",
-      "ini": 3.0,
-      "fim": 4.32,
+      "ini": 2.88,
+      "fim": 4.26,
       "fixa": true
     },
     {
       "id": "licao",
       "nome": "card \"as 3 permissões\" ✓ sair mais cedo / não ir a todas / mudar de assunto",
       "tipo": "card de lição",
-      "ini": 4.24,
-      "fim": 8.4,
+      "ini": 4.18,
+      "fim": 8.24,
       "fixa": true
     },
     {
       "id": "meme2",
       "nome": "meme do macaco + \"e o namoro? e o trabalho? e o peso?\"",
       "tipo": "meme (card)",
-      "ini": 8.4,
-      "fim": 11.18,
+      "ini": 8.24,
+      "fim": 11.05,
       "fixa": true
     },
     {
       "id": "limite",
       "nome": "\"limite\" / \"também é cuidado\" grande em rosé",
       "tipo": "palavras grandes",
-      "ini": 11.26,
-      "fim": 13.48,
+      "ini": 11.14,
+      "fim": 12.98,
       "fixa": true
     },
     {
       "id": "fim",
       "nome": "\"qual delas você vai usar?\" + Psicóloga Natália Giasson · CRP 07/41227",
       "tipo": "placa",
-      "ini": 15.28,
-      "fim": 16.4,
+      "ini": 14.63,
+      "fim": 15.75,
       "fixa": true
     }
   ],
@@ -107,35 +108,35 @@
       1.08
     ],
     [
-      2.56,
+      2.46,
       1.0
     ],
     [
-      4.2,
+      4.14,
       1.12
     ],
     [
-      5.68,
+      5.62,
       1.0
     ],
     [
-      6.5,
+      6.56,
       1.1
     ],
     [
-      8.4,
+      8.24,
       1.0
     ],
     [
-      11.18,
+      11.05,
       1.14
     ],
     [
-      12.38,
+      12.06,
       1.0
     ],
     [
-      13.48,
+      12.98,
       1.16
     ]
   ],
@@ -158,7 +159,7 @@
     ],
     "video": [
       {
-        "cmd": "node build.mjs ../words2.json 15.28 @psinataliagiasson_",
+        "cmd": "node build.mjs ../words2.json 14.63 @psinataliagiasson_",
         "cwd": "comp",
         "rotulo": "montar composição"
       },
@@ -178,5 +179,6 @@
   ],
   "entregas": [
     "../post02_3-permissoes-festas.mp4"
-  ]
+  ],
+  "gravacao": "gravação 2 (a 1ª está em versoes/gravacao1/)"
 }

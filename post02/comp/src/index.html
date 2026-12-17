@@ -23,8 +23,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .ser { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; }
 
 .cam { position: absolute; inset: 0; overflow: hidden; }
-.base { position: absolute; inset: 0; transform: scale(1.25); transform-origin: 480px 0px; }
-.zoom { position: absolute; inset: 0; transform-origin: 480px 640px; }
+.base { position: absolute; inset: 0; transform: scale(1.0); transform-origin: 540px 0px; }
+.zoom { position: absolute; inset: 0; transform-origin: 560px 950px; }
 .zoom video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
 #vig { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(40,30,28,.18) 0%, rgba(40,30,28,0) 22%, rgba(40,30,28,0) 55%, rgba(40,30,28,.42) 100%); }
@@ -69,7 +69,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #end .nm { position: absolute; left: 0; right: 0; top: 960px; text-align: center; font-size: 44px; opacity: 0; }
 #end .nm small { display: block; font-family: "Outfit"; font-weight: 300; font-size: 30px; margin-top: 6px; letter-spacing: .06em; }
 
-#caps { position: absolute; left: 40px; right: 40px; top: 1260px; height: 280px; }
+#caps { position: absolute; left: 40px; right: 40px; top: 1370px; height: 280px; }
 .chunk { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; opacity: 0; color: var(--bege); }
 .chunk .sm { display: inline-block; font-size: 66px; line-height: 1.1; white-space: nowrap;
   text-shadow: 0 2px 18px rgba(30,20,18,.75), 0 1px 3px rgba(30,20,18,.6); }
@@ -133,18 +133,18 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
   // ---------- LEGENDAS ----------  [início, fim, linha pequena, ênfase, (tamanho da ênfase)]
   const DEF_CAPS = [
     [0.00, 1.18, "para as festas", "deste ano"],
-    [1.20, 2.40, "eu te dou", "três permissões", 118],
-    [2.56, 3.32, "você pode", ""],
-    [3.34, 4.18, "", "sair mais cedo"],
-    [4.20, 5.10, "você pode", "não ir"],
-    [5.12, 6.48, "a todas as", "confraternizações", 104],
-    [6.50, 7.48, "e você pode", ""],
-    [7.50, 8.38, "mudar de", "assunto"],
-    [8.40, 9.02, "quando perguntarem", ""],
-    [9.04, 9.64, "do", "namoro"],
-    [9.66, 10.30, "do", "trabalho"],
-    [10.32, 11.16, "do", "peso"],
-    [13.48, 14.96, "com você e", "com a relação"],
+    [1.20, 2.23, "eu te dou", "três permissões", 118],
+    [2.46, 3.18, "você pode", ""],
+    [3.20, 4.12, "", "sair mais cedo"],
+    [4.14, 5.12, "você pode", "não ir"],
+    [5.14, 6.54, "a todas as", "confraternizações", 104],
+    [6.56, 7.32, "e você pode", ""],
+    [7.34, 8.22, "mudar de", "assunto"],
+    [8.24, 8.90, "quando perguntarem", ""],
+    [8.92, 9.46, "do", "namoro"],
+    [9.48, 10.00, "do", "trabalho"],
+    [10.02, 11.03, "ou do", "peso"],
+    [12.98, 14.44, "com você e", "com a relação"],
   ];
   const CAPS = (PN.legendas && Array.isArray(PN.legendas.blocos) && PN.legendas.blocos.length)
     ? PN.legendas.blocos.filter((b) => !b.oculto).map((b) => [b.ini, b.fim, b.texto || "", b.destaque || "", b.tamanho]) : DEF_CAPS;
@@ -188,7 +188,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
   // ---------- CÂMERA ----------
   const punch = (t, S) => tl.fromTo(".zoom", { scale: S * 1.07 }, { scale: S, duration: 0.32, ease: "power2.out", immediateRender: false }, t);
   tl.fromTo(".zoom", { scale: 1 }, { scale: 1.05, duration: 1.2, ease: "none", immediateRender: false }, 0);
-  const DEF_Z = [[1.20, 1.08], [2.56, 1.0], [4.20, 1.12], [5.68, 1.0], [6.50, 1.1], [8.40, 1.0], [11.18, 1.14], [12.38, 1.0], [13.48, 1.16]];
+  const DEF_Z = [[1.20, 1.08], [2.46, 1.0], [4.14, 1.12], [5.62, 1.0], [6.56, 1.1], [8.24, 1.0], [11.05, 1.14], [12.06, 1.0], [12.98, 1.16]];
   (PN.zooms && PN.zooms.length ? PN.zooms : DEF_Z).forEach(([t, s]) => punch(t, s));
 
   const pop = (sel, t0, t1, rot = 0) => {
@@ -207,28 +207,28 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
   // ---------- CENAS ----------
   // 0–2,4: gancho "para as festas ✦ / 3 permissões"
   tl.fromTo("#hk", { scale: 1.06, filter: "blur(3px)" }, { scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, 0);
-  tl.to("#hk", { opacity: 0, filter: "blur(10px)", duration: 0.12 }, 2.88);
-  star(110, 330, 76, "r", 0, 2.54, 0); star(970, 300, 56, "b", 0.08, 2.54, 15); star(950, 520, 36, "v", 1.48, 2.54, -10); star(150, 520, 30, "c", 1.52, 2.54, 20);
+  tl.to("#hk", { opacity: 0, filter: "blur(10px)", duration: 0.12 }, 2.78);
+  star(110, 330, 76, "r", 0.00, 2.43, 0); star(970, 300, 56, "b", 0.06, 2.43, 15); star(950, 520, 36, "v", 1.44, 2.43, -10); star(150, 520, 30, "c", 1.47, 2.43, 20);
 
   // 2,56–4,2: MEME 1 — Homer some no arbusto em "sair · mais · cedo"
-  pop("#homer", 3.00, 4.32, -2);
-  cut("#h1", 3.00); cut("#h2", 3.58); cut("#h3", 3.78); cut("#h4", 4.00);
+  pop("#homer", 2.88, 4.26, -2);
+  cut("#h1", 2.88); cut("#h2", 3.48); cut("#h3", 3.72); cut("#h4", 3.94);
 
   // 4,2–8,38: card das 3 permissões
-  pop("#L1", 4.24, 8.40);
-  show("#La", 4.30); show("#Lb", 4.62); show("#Lc", 7.50);
-  star(840, 230, 54, "r", 4.62, 6.5, 0); star(840, 230, 54, "v", 7.50, 8.40, 15);
+  pop("#L1", 4.18, 8.24);
+  show("#La", 4.24); show("#Lb", 4.60); show("#Lc", 7.34);
+  star(840, 230, 54, "r", 4.60, 6.56, 0); star(840, 230, 54, "v", 7.34, 8.24, 15);
 
   // 8,4–11,16: MEME 2 — macaco + as perguntas
-  pop("#macaco", 8.40, 11.18, 2);
-  bub("#q1", 9.04, 11.18); bub("#q2", 9.76, 11.18); bub("#q3", 10.50, 11.18);
+  pop("#macaco", 8.24, 11.05, 2);
+  bub("#q1", 8.92, 11.05); bub("#q2", 9.58, 11.05); bub("#q3", 10.56, 11.05);
 
   // 11,18–13,46: "limite" / "também é cuidado"
-  big("#w1", 11.26, 12.38); big("#w2", 12.38, 13.48);
-  star(170, 380, 64, "r", 11.26, 12.38, 0); star(920, 350, 48, "b", 11.4, 12.38, 15);
-  burst(540, 420, 12.68, 13.48, 1.25);
+  big("#w1", 11.14, 12.06); big("#w2", 12.06, 12.98);
+  star(170, 380, 64, "r", 11.14, 12.06, 0); star(920, 350, 48, "b", 11.27, 12.06, 15);
+  burst(540, 420, 12.26, 12.98, 1.25);
   // 13,48–15,28: "com você e com a relação" — estrelinhas suaves
-  burst(540, 420, 13.90, VD, 1.1);
+  burst(540, 420, 13.34, VD, 1.1);
 
   // encerramento
   tl.set("#end", { opacity: 1 }, VD);
